@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1411">
+  <meta name="description" content="PULSE/26 is an interactive archive of every 2026 World Cup match, built to find the nights that had a pulse.">
+  <title>PULSE/26 — World Cup match drama, mapped</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="site-grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="PULSE/26 home">
+      <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-word">PULSE<span>/26</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#pulse-map">Pulse map</a>
+      <a href="#explore">Match archive</a>
+      <a href="#teams">Teams</a>
+    </nav>
+    <button class="nav-saved" id="saved-toggle" type="button" aria-pressed="false">
+      <span class="saved-icon" aria-hidden="true">✳</span> Saved <span class="saved-count" id="saved-count">0</span>
+    </button>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-orbit hero-orbit--a" aria-hidden="true"></div>
+      <div class="hero-orbit hero-orbit--b" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> THE 2026 WORLD CUP / COMPLETE ARCHIVE</div>
+        <h1>Some matches<br><em>left a mark.</em></h1>
+        <p class="hero-lede">A World Cup told through the moments that made the room jump. Find the chaos, the comebacks, and the nights that refused to end.</p>
+        <div class="hero-actions">
+          <a class="button button--lime" href="#pulse-map">Find the pulse <span aria-hidden="true">↘</span></a>
+          <a class="text-link" href="#explore">Browse all 104 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-edition">
+          <span class="edition-label">THE BIGGEST EDITION</span>
+          <span>48 nations <b>·</b> 3 host countries <b>·</b> 104 matches</span>
+        </div>
+      </div>
+      <article class="hero-ticket" id="hero-ticket" aria-label="2026 World Cup final">
+        <div class="ticket-topline"><span>THE FINAL WORD</span><span class="match-number">MATCH 104 / 104</span></div>
+        <div class="ticket-stadium" aria-hidden="true"><span>NY / NJ</span><i></i><span>19 JUL 2026</span></div>
+        <div class="ticket-score">
+          <div class="ticket-team"><span class="flag" data-team="Spain">🇪🇸</span><span>Spain</span><b>1</b></div>
+          <div class="ticket-team"><span class="flag" data-team="Argentina">🇦🇷</span><span>Argentina</span><b>0</b></div>
+        </div>
+        <div class="ticket-result"><span class="result-dot"></span> AET <span class="result-divider">/</span> TORRES 106′ <span class="ticket-win">SPAIN, WORLD CHAMPIONS</span></div>
+        <div class="ticket-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </article>
+      <div class="hero-side-note" aria-hidden="true"><span>THE GAME WAS NEVER JUST THE SCORE</span><b>01 — 04</b></div>
+    </section>
+
+    <div class="ticker" aria-label="Featured scorelines"><div class="ticker-track" id="ticker-track"></div></div>
+
+    <section class="numbers-band" aria-label="Tournament in numbers">
+      <div class="numbers-intro"><span class="section-kicker">THE WHOLE THING, IN NUMBERS</span><p>Big enough to make history.<br>Small enough to replay.</p></div>
+      <div class="stat-cell"><strong id="stat-games">104</strong><span>MATCHES</span></div>
+      <div class="stat-cell"><strong id="stat-goals">—</strong><span>GOALS</span></div>
+      <div class="stat-cell"><strong id="stat-extra">—</strong><span>EXTRA-TIME GAMES</span></div>
+      <div class="stat-cell"><strong id="stat-shootouts">—</strong><span>PENALTY SHOOTOUTS</span></div>
+    </section>
+
+    <section class="pulse-section section-pad" id="pulse-map">
+      <div class="section-heading">
+        <div><span class="section-kicker">01 / FEEL THE SHAPE OF IT</span><h2>Where did the<br><em>tension live?</em></h2></div>
+        <p class="section-deck">Every dot is a match. Slide across the field of scores and find the nights where goals, stakes, and a tight finish all collided.</p>
+      </div>
+      <div class="pulse-layout">
+        <div class="pulse-chart-wrap">
+          <div class="chart-topline"><span>THE MATCH PULSE MAP</span><span class="chart-topline-hint">SELECT A DOT TO OPEN THE MATCH ↗</span></div>
+          <div id="pulse-chart" class="pulse-chart" role="img" aria-label="Scatter plot of all 104 matches by goals and pulse score"></div>
+          <div class="chart-legend"><span><i class="legend-dot legend-dot--group"></i> GROUP STAGE</span><span><i class="legend-dot legend-dot--knockout"></i> KNOCKOUTS</span><span><i class="legend-dot legend-dot--extra"></i> EXTRA TIME / PENS</span></div>
+        </div>
+        <aside class="pulse-aside">
+          <div class="index-stamp"><span>OUR READ ON THE ROOM</span><strong>0—100</strong><i>THE PULSE INDEX</i></div>
+          <h3>A signal.<br>Not a verdict.</h3>
+          <p>Pulse combines the goal count, how close the finish was, a turnaround, extra time, shootouts, and the stage. It is a way into the archive, not an official FIFA statistic.</p>
+          <button class="quiet-button" id="method-button" type="button">How we score it <span>↗</span></button>
+          <div class="top-match" id="top-match"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="moments-section section-pad">
+      <div class="moments-head">
+        <div><span class="section-kicker">02 / THREE MOMENTS THAT STAYED WITH US</span><h2>At the edge<br>of the <em>whistle.</em></h2></div>
+        <p>One match was only settled in extra time. Another needed a last-gasp answer. And the third turned the bronze game into the tournament’s wildest scoreline.</p>
+      </div>
+      <div class="moment-grid" id="moment-grid"></div>
+    </section>
+
+    <section class="archive-section section-pad" id="explore">
+      <div class="archive-heading">
+        <div><span class="section-kicker">03 / THE FULL ARCHIVE</span><h2>Every match.<br><em>Every rabbit hole.</em></h2></div>
+        <div class="archive-count"><strong id="visible-count">104</strong><span>matches in view</span></div>
+      </div>
+      <div class="archive-controls">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="match-search" type="search" placeholder="Find a team, city, group…" aria-label="Search matches"></label>
+        <label class="select-wrap"><span class="sr-only">Filter by stage</span><select id="stage-select"><option value="all">Every stage</option><option value="Group stage">Group stage</option><option value="Round of 32">Round of 32</option><option value="Round of 16">Round of 16</option><option value="Quarter-final">Quarter-finals</option><option value="Semi-final">Semi-finals</option><option value="Match for third place">Bronze match</option><option value="Final">Final</option></select></label>
+        <label class="select-wrap"><span class="sr-only">Sort matches</span><select id="sort-select"><option value="pulse">Sort: most pulse</option><option value="date">Sort: tournament order</option><option value="goals">Sort: most goals</option></select></label>
+      </div>
+      <div class="filter-row" role="group" aria-label="Quick match filters">
+        <button class="filter-chip is-active" data-filter="all" type="button">All matches <span id="all-filter-count">104</span></button>
+        <button class="filter-chip" data-filter="late" type="button">Extra time / pens <span id="late-filter-count">—</span></button>
+        <button class="filter-chip" data-filter="goals" type="button">6+ goals</button>
+        <button class="filter-chip" data-filter="saved" type="button">My saved</button>
+      </div>
+      <div id="match-list" class="match-list" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden><span>NO MATCHES IN THIS CORNER</span><p>Try a wider search or another filter.</p></div>
+      <button class="load-more" id="load-more" type="button">Show more matches <span>↓</span></button>
+    </section>
+
+    <section class="teams-section section-pad" id="teams">
+      <div class="section-heading team-heading">
+        <div><span class="section-kicker">04 / FOLLOW THE THREAD</span><h2>Choose a side.<br><em>Trace the run.</em></h2></div>
+        <p class="section-deck">Switch teams to see their tournament path, match-by-match, plus a group table built from the results.</p>
+      </div>
+      <div class="team-dashboard">
+        <div class="group-panel">
+          <div class="panel-top"><span>GROUP TABLE / <b id="group-label">A</b></span><label class="select-wrap select-wrap--dark"><span class="sr-only">Choose group</span><select id="group-select"></select></label></div>
+          <div id="group-table" class="group-table"></div>
+          <p class="table-note">Points calculated from match results. FIFA tiebreak rules are not applied.</p>
+        </div>
+        <div class="journey-panel">
+          <div class="panel-top"><span>TEAM JOURNEY</span><label class="select-wrap select-wrap--dark"><span class="sr-only">Choose a team</span><select id="team-select"></select></label></div>
+          <div id="team-summary" class="team-summary"></div>
+          <div id="team-journey" class="team-journey"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-banner">
+      <div class="closing-number" aria-hidden="true">26</div>
+      <div class="closing-copy"><span class="section-kicker">THE ARCHIVE STAYS OPEN</span><h2>Remember your<br><em>own final whistle.</em></h2><p>Save a match to keep it in your collection. Your saved list lives on this device.</p></div>
+      <a class="button button--dark" href="#explore">Go find your match <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand--footer" href="#top"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-word">PULSE<span>/26</span></span></a>
+    <div class="footer-note"><span>AN INDEPENDENT FAN PROJECT</span><p>Not affiliated with FIFA or the tournament organizers.</p></div>
+    <div class="footer-links"><a href="#pulse-map">Pulse map</a><a href="#explore">Match archive</a><a href="#teams">Teams</a><a href="https://github.com/openfootball/worldcup/tree/master/2026--canada-usa-mexico" target="_blank" rel="noreferrer">Data source ↗</a></div>
+    <span class="footer-year">WORLD CUP 2026 / ARCHIVE</span>
+  </footer>
+
+  <dialog class="match-dialog" id="match-dialog" aria-labelledby="dialog-title"><div class="dialog-shell"><button class="dialog-close" id="dialog-close" type="button" aria-label="Close match details">×</button><div id="dialog-content"></div></div></dialog>
+  <dialog class="method-dialog" id="method-dialog" aria-labelledby="method-title">
+    <div class="method-card">
+      <button class="dialog-close" id="method-close" type="button" aria-label="Close methodology">×</button>
+      <span class="section-kicker">A CLEAR SCORE, WITH ITS LIMITS</span>
+      <h2 id="method-title">How the pulse<br><em>gets counted.</em></h2>
+      <p>The Pulse Index is a 0–100 discovery score. It weights goal volume, a close finish, a halftime-to-final turnaround, extra time, penalties, and how deep the match sat in the bracket.</p>
+      <div class="method-rows"><div><b>GOALS</b><span>More goals raise the score, capped so a single blowout does not dominate.</span></div><div><b>FINISH</b><span>One-goal and tied matches score higher for closeness.</span></div><div><b>STAKES</b><span>Late knockout rounds add weight; extra time and shootouts add more.</span></div></div>
+      <p class="method-foot">This is an editorial model, not an official statistic or a claim about in-game win probability. Match outcomes come from the linked public data source.</p>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
